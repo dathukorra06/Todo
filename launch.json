@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Start Full Stack",
+      "configurations": ["FastAPI Debug", "Vite Dev Server"]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "FastAPI Debug",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Vite Dev Server",
+      "type": "pwa-node",
+      "request": "launch",
+      "command": "npm run dev -- --host",
+      "cwd": "${workspaceFolder}/frontend"
+    }
+  ]
+}
